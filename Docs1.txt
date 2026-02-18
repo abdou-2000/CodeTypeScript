@@ -1,0 +1,84 @@
+Code 01 – Composant fonctionnel Greeting
+Étapes pour convertir en TypeScript :
+
+Définir une interface pour les props
+On précise que name est une chaîne de caractères (string).
+
+Ajouter le typage à la fonction
+Le composant est une fonction qui reçoit props: Props.
+
+Vérifier le retour JSX
+TypeScript infère généralement le type du JSX, donc pas besoin de trop de modifications ici.
+
+Code converti avec commentaires :
+import React from 'react';
+
+// 1. Définir les props avec une interface
+interface GreetingProps {
+  name: string; // 'name' doit être une chaîne de caractères
+}
+
+// 2. Typage du composant fonctionnel
+const Greeting: React.FC<GreetingProps> = ({ name }) => {
+  return (
+    <div>
+      Bonjour, {name} !
+    </div>
+  );
+};
+
+export default Greeting;
+
+
+✅ Maintenant le composant est typé et sécurisé.
+
+Code 02 – Composant classe Counter
+Étapes pour convertir en TypeScript :
+
+Définir une interface pour l’état (state)
+Ici, count est un nombre (number).
+
+Typage du composant
+En TypeScript, une classe React est typée comme Component<Props, State>.
+Ici, il n’y a pas de props, donc Props = {}.
+
+Typage des méthodes
+La méthode increment ne retourne rien → void.
+
+Vérifier JSX
+TypeScript infère automatiquement le type du JSX.
+
+Code converti avec commentaires :
+import React, { Component } from 'react';
+
+// 1. Définir l'état du composant
+interface CounterState {
+  count: number;
+}
+
+// 2. Pas de props, donc Props = {}
+class Counter extends Component<{}, CounterState> {
+  // 3. Initialiser l'état
+  state: CounterState = {
+    count: 0
+  };
+
+  // 4. Méthode pour incrémenter le compteur
+  increment = (): void => {
+    this.setState({ count: this.state.count + 1 });
+  };
+
+  render() {
+    return (
+      <div>
+        <p>Count : {this.state.count}</p>
+        <button onClick={this.increment}>Increment</button>
+      </div>
+    );
+  }
+}
+
+export default Counter;
+
+
+✅ Ce composant classe est maintenant typé et sécurisé en TypeScript.
